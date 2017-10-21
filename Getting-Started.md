@@ -24,3 +24,5 @@ The slave script is specifically for reporting it's statistics to the master ser
 2. Deploy the files `aor.py`, `aor_config.json` and `requirements.txt` to your slave server.
 3. Run `pip install -r requirements.txt`. This will grab the Python packages and install them.
 4. Run `python aor.py`. This will begin the AOR. If the connection closes, check your config then open an issue.
+
+* Python 3.6 is recommended as that is what is used for development, and Platypus has not been tested in Python 2.7.
