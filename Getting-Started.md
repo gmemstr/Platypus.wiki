@@ -9,7 +9,7 @@ You'll want this to be separate from any of your other infrastructure, and you'l
  - Python 3.6+*
  - SQL server, e.g MariaDB, MySQL
 
-1. Clone the repository or download the latest stable release.
+1. Clone the repository or download the [latest stable release](https://github.com/gmemstr/Platypus/releases/latest).
 2. Run `pip install -r requirements.txt`, which will install the required Python packages. 
 3. Run `setup.py`. This script configures the SQL connection and administration login, along with some other miscellaneous options.
 4. Navigate to localhost:8080/login and log in. You can start adding your servers, which will appear as "offline" until we get the slave script going, so let's get that done now.
