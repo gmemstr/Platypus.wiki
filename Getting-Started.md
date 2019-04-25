@@ -1,28 +1,24 @@
-Platypus still has a couple quirks when it comes to setting it up, and can get complicated quickly.
-
 ## Master
 
-The master server is what controls everything else - it serves up the frontend for clients, manages incoming AOR (the term for the websockets-based reporting, short for Active Online Reporting) connections, and handles everything in between.
+The master is where all the servers and clients aggregate to pass along their data or receive it. It's as simple as unpacking the archive to your desired location and running the binary.
 
-You'll want this to be separate from any of your other infrastructure, and you'll need a couple requirements, namely:
+```
+tar -xf platypus-3.0.0.tar.xz -C platypus
+cd platypus
+screen ./platypus-linux-x64
+```
 
- - Python 3.6+*
- - SQL server, e.g MariaDB, MySQL
+The master will generate a secret key, located in the .secret file, which we'll be using for the servers we want to keep an eye on. You should be able to visit the blank Platypus instance at `localhost:9090`.
 
-1. Clone the repository or download the [latest stable release](https://github.com/gmemstr/Platypus/releases/latest).
-2. Run `pip install -r requirements.txt`, which will install the required Python packages. 
-3. Run `setup.py`. This script configures the SQL connection and administration login, along with some other miscellaneous options.
-4. Navigate to localhost:8080/login and log in. You can start adding your servers, which will appear as "offline" until we get the slave script going, so let's get that done now.
+## Client
+Basic setup is similar to the master.
 
-## Slave
+```
+tar -xf platypus_client-3.0.0.tar.xz -C platypus_client
+cd platypus_client
+nano config.yml
+# You'll want to insert your secret key here, and the location of your master server.
+screen ./platypus_client-linux-x64
+```
 
-The slave script is specifically for reporting it's statistics to the master server using a websockets connection. We usually report on CPU, RAM and HDD usage through the `psutil` Python library. You'll need (on the slave server):
-
- - Python 3.6+*
-
-1. Edit the `aor_config.json` file in the `Scripts/` folder. You only need to provide it with the master authentication key (found in the master's `config.json`) and the URL of your master server.
-2. Deploy the files `aor.py`, `aor_config.json` and `requirements.txt` to your slave server.
-3. Run `pip install -r requirements.txt`. This will grab the Python packages and install them.
-4. Run `python aor.py`. This will begin the AOR. If the connection closes, check your config then open an issue.
-
-\* Python 3.6 is recommended as that is what is used for development, and Platypus has not been tested in Python 2.7.
+Et voila, if all goes well you should see the server pop up on the webpage and some console logging from the client. 
