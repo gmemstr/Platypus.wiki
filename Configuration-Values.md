@@ -1,26 +1,21 @@
-All configuration values go into their respective json files - master configuration in the top level `config.json`, and slave configuration goes into `Scripts/aor_config.json`.
+Both Master and Client have a config.yml that can be used to configure a couple of things.
 
-## Master configuration 
+## Master 
 
-| Key | Default Value | What is |
-| --- | ------------- | ------- |
-| enable_slackbot | false | Enable automated Slack reports |
-| enable_webserver | true | Enable web frontend and API | 
-| webserver_port | 8080 | Port for webserver to run on |
-| slack_api_key | | [API key for Slack posting](https://github.com/slackapi/python-slackclient) |
-| admin_username | admin | Username for admin interface |
-| admin_password | | Password for admin interface |
-| sql_user | root | SQL database username |
-| sql_pass | | SQL database password |
-| sql_host | localhost | SQL database host |
-| sql_db | server | SQL data table |
+```yaml
+port: 9090
+interval: 1
+```
 
+Port is whatever port you want Platypus to run on - this does require a restart. Interval is how often changes are pushed out to browsers viewing the frontend, and does not require a restart - just a page refresh to refresh the connection.
 
-## Node configuration
+## Client
 
-| Key | Default Value | What is |
-| --- | ------------- | ------- |
-| uuid |  | Auto-generated node unique identifier |
-| masterkey | | "API" key for authentication with master server |
-| master_url | | URL or IP for the master server |
-| interval | 5 | Delay between sending usage statistics |
+```yaml
+master: 127.0.0.1:9090
+secret: xxx
+```
+
+The master entry is the location of your master server - this can be localhost to monitor the very server Platypus is on, or the public IP or DNS entry of the server. It's recommended you run Platypus separately from the rest of your critical infrastructure so it can do it's job, but whatever floats your boat. 
+
+Secret is critical, and is essentially the API key required to authenticate. This can be found on the master in a `.secret` file - it's not recommended you give out this key, as it could result in unwanted parties sending data to your instance. 
